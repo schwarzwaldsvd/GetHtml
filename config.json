@@ -1,0 +1,54 @@
+﻿[
+	{
+		"method": "GET",
+		"scheme": "http",
+		"rHost": "www.host.com",
+		"cacheFolder": "downloads",
+		"wpages": [{
+				"path": "/biblioteka",
+				"columns": 0,
+				"regex": {
+						"title": "<title>(.+)</title>",
+						"author": "author1",
+						"content": "<!--payload-start-->(?s)(.*)<!--payload-end-->"
+					}
+				}, {
+				"path": "/biblioteka/tag/",
+				"columns": 0,
+				"regex": {
+						"title": "<title>(.+)</title>",
+						"author": "author3",
+						"content": "<!--payload-start-->(?s)(.*)<!--payload-end-->"
+					}
+				}, {
+				"path": "/biblioteka/series/",
+				"columns": 0,
+				"regex": {
+						"title": "<title>(.+)</title>",
+						"author": "author4",
+						"content": "<!--payload-start-->(?s)(.*)<!--payload-end-->"
+					}
+				}, {
+				"path": "/biblioteka/series/*",
+				"columns": 0,
+				"regex": {
+						"title": "<title>(.+)</title>",
+						"authors": "<\/B><BR>.*\/\/",
+						"illustrators": "\\s+\\/\\/.*<BR>",
+						"year": ",\\s{1,}[0-9]{4}[\\s?г?\\.,]",
+						"pageQ": "[,.][-—]?.\\d{1,7}[0-9].[скp]\\.",
+						"int": "\\d{1,7}",
+						"publisher": "author5",
+						"content": "<!--payload-start-->(?s)(.*)<!--payload-end-->"
+					}
+				}, {
+				"path": "/biblioteka/book/",
+				"columns": 3,
+				"regex": {
+						"title": "<title>(.+)</title>",
+						"author": "author5",
+						"content": "<!--payload-start-->(?s)(.*)<!--payload-end-->"
+					}
+			}]
+	}
+]
